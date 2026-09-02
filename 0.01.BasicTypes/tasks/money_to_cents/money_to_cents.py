@@ -1,2 +1,5 @@
 def money_to_cents(text: str) -> int:
-    raise NotImplementedError("Implement me")
+    normalized = text.replace(",", ".").replace(" ", "")
+    parts = normalized.split(".")
+    first, second = parts
+    return first + (second + "00")[:2]
