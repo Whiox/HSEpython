@@ -1,2 +1,2 @@
 def count_vowels(text: str) -> int:
-    return sum([text.lower().count(l) for l in "aeiouаеёиоуыэюя"])
+    return sum([text.lower().count(letter) for letter in "aeiouаеёиоуыэюя"])
