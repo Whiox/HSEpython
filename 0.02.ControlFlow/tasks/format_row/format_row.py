@@ -1,2 +1,2 @@
 def format_row(name: str, score: float) -> str:
-    raise NotImplementedError("Implement me")
+    return f"{name:<12}{score:>8}"
