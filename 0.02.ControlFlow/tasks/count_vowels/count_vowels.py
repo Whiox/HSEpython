@@ -1,2 +1,2 @@
 def count_vowels(text: str) -> int:
-    raise NotImplementedError("Implement me")
+    return sum([text.lower().count(l) for l in "aeiouаеёиоуыэюя"])
