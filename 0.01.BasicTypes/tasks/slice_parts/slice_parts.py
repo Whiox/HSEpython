@@ -1,2 +1,6 @@
 def slice_parts(text: str) -> tuple[str, str, str]:
-    raise NotImplementedError("Implement me")
+    return (
+        text[::-1],
+        text[::2],
+        text[-3:]
+    )
