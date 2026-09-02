@@ -4,7 +4,7 @@ def line_stats(line: str) -> tuple[int, int, int, int, float]:
     return (
         len(numbers),
         sum(numbers),
-        min(numbers),
         max(numbers),
+        min(numbers),
         round(sum(numbers) / len(numbers), 2),
     )
