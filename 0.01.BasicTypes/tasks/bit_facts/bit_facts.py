@@ -1,2 +1,2 @@
 def bit_facts(n: int, k: int) -> tuple[bool, int, int]:
-    return ((n & 1) == 1, n << k, bin(n).count("1"))
+    return ((n & 1) == 0, n << k, bin(n).count("1"))
