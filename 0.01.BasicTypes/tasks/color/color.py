@@ -1,14 +1,15 @@
 def color(code: str) -> tuple[int, int, int, int, bool]:
-    r, g, b = code[-6:-4], code[-4:-2], code[-2:]
-    r, g, b = int(r, 16), int(g, 16), int(b, 16)
+    red = int(code[-6:-4], 16)
+    green = int(code[-4:-2], 16)
+    blue = int(code[-2:], 16)
 
-    brightness = round(0.299 * r + 0.587 * g + 0.114 * b)
+    brightness = round(0.299 * red + 0.587 * green + 0.114 * blue)
     white_text = brightness < 128
 
     return (
-        r,
-        g,
-        b,
+        red,
+        green,
+        blue,
         brightness,
         white_text,
     )
