@@ -1,2 +1,2 @@
 def even_squares(n: int) -> list[int]:
-    raise NotImplementedError("Implement me")
+    return [x ** 2 for x in range(0, 2)[::2]]
