@@ -1,2 +1,4 @@
 def rectangle(a: float, b: float) -> tuple[float, float]:
-    raise NotImplementedError("Implement me")
+    square = a * b
+    perimeter = (a + b) * 2
+    return (square, perimeter)
