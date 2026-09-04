@@ -20,5 +20,4 @@ def run_length_encode(text: str) -> str:
         encoded += last_letter
         encoded += str(count)
 
-
     return encoded
