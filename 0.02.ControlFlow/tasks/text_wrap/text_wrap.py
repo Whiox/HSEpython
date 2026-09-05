@@ -17,6 +17,11 @@ def text_wrap(text: str, width: int) -> list[str]:
             current_lenght += lenght
             current_string += f"{word} "
 
+        else:
+            result.append(word)
+            current_lenght = 0
+            current_string = ""
+
     if current_string:
         result.append(current_string.strip())
 
