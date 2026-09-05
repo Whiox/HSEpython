@@ -18,18 +18,22 @@ def render_table(rows: list[list[str]], alignments: str) -> list[str]:
     middle_head = head[1:-1]
     last_head = head[-1]
 
-    head_row = f"{first_head:{alignments[0]}{max_lens[0] + 1}}"
+    head_row = f"{first_head:{alignments[0]}{max_lens[0]}}"
     underhead_row = "-" * max_lens[0]
 
     for col_index, item in enumerate(middle_head):
+        if col_index == 1:
+            head_row += " "
         head_row += f"| {item:{alignments[col_index + 1]}{max_lens[col_index + 1] + 1}}"
         underhead_row += "-+-" + "-" * max_lens[col_index + 1]
 
     if len(head) > 1:
+        if not middle_head:
+            head_row += " "
         head_row += f"| {last_head:{alignments[-1]}{max_lens[-1]}}"
         underhead_row += "-+-" + "-" * max_lens[-1]
 
-    table.append(head_row.strip())
+    table.append(head_row)
     table.append(underhead_row)
 
     for row in body:
