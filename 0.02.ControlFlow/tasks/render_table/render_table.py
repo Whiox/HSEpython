@@ -41,7 +41,7 @@ def render_table(rows: list[list[str]], alignments: str) -> list[str]:
                 space_shift = 0
             new_row += f"{col:{alignments[col_index]}{max_lens[col_index] + space_shift}}| "
 
-        new_row = new_row[:-2]
+        new_row = new_row[:-2].rstrip()
         table.append(new_row)
 
     return table
