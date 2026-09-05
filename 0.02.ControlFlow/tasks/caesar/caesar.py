@@ -2,22 +2,22 @@ import string
 
 
 def caesar(text: str, shift: int) -> str:
+    alphabets = (
+        string.ascii_lowercase,
+        string.ascii_uppercase,
+        "абвгдежзийклмнопрстуфхцчшщъыьэюя",
+        "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
+    )
     encoded = ""
 
     for letter in text:
-        if letter in string.ascii_letters:
-            if letter.islower():
-                encoded += chr((ord(letter) - ord("a") + shift) % 26 + ord("a"))
-            else:
-                encoded += chr((ord(letter) - ord("A") + shift) % 26 + ord("A"))
-        elif letter not in (string.punctuation + " " + string.digits):
-            if letter == "ё":
-                encoded += letter
-                continue
-            if letter.islower():
-                encoded += chr((ord(letter) - ord("а") + shift) % 32 + ord("а"))
-            else:
-                encoded += chr((ord(letter) - ord("А") + shift) % 32 + ord("А"))
+        for alphabet in alphabets:
+            if letter in alphabet:
+                encoded += chr(
+                    (ord(letter) - ord(alphabet[0]) + len(alphabet) + shift) % len(alphabet)
+                    + ord(alphabet[0])
+                )
+                break
         else:
             encoded += letter
 
