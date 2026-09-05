@@ -27,4 +27,3 @@ def text_wrap(text: str, width: int) -> list[str]:
         result.append(current_string.strip())
 
     return result
-
