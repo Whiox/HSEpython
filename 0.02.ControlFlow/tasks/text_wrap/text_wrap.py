@@ -9,9 +9,10 @@ def text_wrap(text: str, width: int) -> list[str]:
         lenght = len(word)
 
         if current_lenght + lenght > width - 1:
-            result.append(current_string.strip())
-            current_lenght = 0
-            current_string = ""
+            if current_string:
+                result.append(current_string.strip())
+                current_lenght = 0
+                current_string = ""
 
         if current_lenght + lenght <= width - 1:
             current_lenght += lenght
@@ -26,3 +27,4 @@ def text_wrap(text: str, width: int) -> list[str]:
         result.append(current_string.strip())
 
     return result
+
