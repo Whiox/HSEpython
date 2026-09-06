@@ -14,38 +14,22 @@ def render_table(rows: list[list[str]], alignments: str) -> list[str]:
     head: list[str] = rows[0]
     body: list[list[str]] = rows[1:]
 
-    first_head = head[0]
-    middle_head = head[1:-1]
-    last_head = head[-1]
+    formated_head = [
+        f"{cell:{alignments[index]}{max_lens[index]}}" for index, cell in enumerate(head)
+    ]
 
-    head_row = f"{first_head:{alignments[0]}{max_lens[0]}}"
-    underhead_row = "-" * max_lens[0]
+    table.append(" | ".join(formated_head).rstrip())
 
-    for col_index, item in enumerate(middle_head):
-        if col_index == 1:
-            head_row += " "
-        head_row += f"| {item:{alignments[col_index + 1]}{max_lens[col_index + 1] + 1}}"
-        underhead_row += "-+-" + "-" * max_lens[col_index + 1]
+    formated_underhead = ["-" * max_lens[index] for index in range(colls_count)]
 
-    if len(head) > 1:
-        if not middle_head:
-            head_row += " "
-        head_row += f"| {last_head:{alignments[-1]}{max_lens[-1]}}"
-        underhead_row += "-+-" + "-" * max_lens[-1]
-
-    table.append(head_row)
-    table.append(underhead_row)
+    table.append("-+-".join(formated_underhead))
 
     for row in body:
-        new_row = ""
-
+        new_row: list[str] = []
         for col_index, col in enumerate(row):
-            space_shift = 1
-            if col_index == colls_count - 1:
-                space_shift = 0
-            new_row += f"{col:{alignments[col_index]}{max_lens[col_index] + space_shift}}| "
+            new_row.append(f"{col:{alignments[col_index]}{max_lens[col_index]}}")
+        table.append(" | ".join(new_row).rstrip())
 
-        new_row = new_row[:-2].rstrip()
-        table.append(new_row)
+    print(table)
 
     return table
