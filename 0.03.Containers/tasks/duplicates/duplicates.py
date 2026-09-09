@@ -4,6 +4,7 @@ def duplicates(pairs: list[tuple[str, str]]) -> list[frozenset[str]]:
     for pair in pairs:
         p1, p2 = pair
         item_index = -1
+        deleted = 0
         found_group = False
 
         for group_index, group in enumerate(groups):
@@ -16,10 +17,11 @@ def duplicates(pairs: list[tuple[str, str]]) -> list[frozenset[str]]:
                 else:
                     for item in groups[group_index]:
                         groups[item_index].add(item)
-                    groups.pop(group_index)
+                    groups.pop(group_index - deleted)
+                    deleted += 1
                 found_group = True
 
         if not found_group:
             groups.append({p1, p2})
 
-    return sorted([frozenset(x) for x in groups])
+    return sorted([frozenset(x) for x in groups], key=sorted)
