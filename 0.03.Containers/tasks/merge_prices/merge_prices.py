@@ -1,5 +1,10 @@
 def merge_prices(base: dict[str, int], updates: dict[str, int]) -> dict[str, int]:
-    for key in updates.keys():
-        base[key] = updates[key]
+    prices: dict[str, int] = {}
 
-    return base
+    for key in base.keys():
+        prices[key] = base[key]
+
+    for key in updates.keys():
+        prices[key] = updates[key]
+
+    return prices
