@@ -22,4 +22,4 @@ def duplicates(pairs: list[tuple[str, str]]) -> list[frozenset[str]]:
         if not found_group:
             groups.append({p1, p2})
 
-    return [frozenset(x) for x in groups]
+    return sorted([frozenset(x) for x in groups])
