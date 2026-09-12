@@ -24,5 +24,5 @@ def arrange(records: list[Record], order: Order) -> list[Record]:
 
 
 def arrange_in_place(records: list[Record], order: Order) -> None:
-    for (param, ascending) in order[::-1]:
+    for param, ascending in order[::-1]:
         records.sort(key=lambda x: x[param], reverse=ascending)
