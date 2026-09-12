@@ -20,7 +20,7 @@ def describe(left: Any, right: Any) -> str:
 def shared_positions(left: list[Any], right: list[Any]) -> list[int]:
     return [
         index
-        for index, (left_, right_) in enumerate(zip(left, right, strict=True))
+        for index, (left_, right_) in enumerate(zip(left, right, strict=False))
         if left_ is right_
     ]
 
