@@ -1,18 +1,19 @@
 def chunk(data: bytearray, start: int, size: int) -> memoryview:
-    raise NotImplementedError("Implement me")
+    return memoryview(data)[start : size + start]
 
 
 def copy_chunk(data: bytearray, start: int, size: int) -> bytearray:
-    raise NotImplementedError("Implement me")
+    return bytearray(data[start : size + start])
 
 
 def total(window: memoryview) -> int:
-    raise NotImplementedError("Implement me")
+    return sum(window)
 
 
 def overwrite(window: memoryview, values: list[int]) -> None:
-    raise NotImplementedError("Implement me")
+    for index, value in enumerate(values):
+        window[index] = value
 
 
 def is_shared(window: memoryview, data: bytearray) -> bool:
-    raise NotImplementedError("Implement me")
+    return window.obj is data
