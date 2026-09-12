@@ -6,20 +6,11 @@ def make(rows: int, cols: int, fill: int = 0) -> Matrix:
 
 
 def is_rectangular(matrix: Matrix) -> bool:
-    if not matrix:
+    if not matrix or not matrix[0]:
         return False
 
-    rows: int = 0
-
-    for row in matrix:
-        curr_rows: int = len(row)
-
-        if rows == 0:
-            rows = curr_rows
-        elif rows != curr_rows:
-            return False
-
-    return bool(len(matrix) == rows)
+    cols = len(matrix[0])
+    return all(len(row) == cols for row in matrix)
 
 
 def set_cell(matrix: Matrix, row: int, col: int, value: int) -> None:
@@ -32,9 +23,7 @@ def row_sums(matrix: Matrix) -> list[int]:
 
 
 def column_sums(matrix: Matrix) -> list[int]:
-    if len(matrix) == 0:
-        return []
-    if len(matrix[0]) == 0:
+    if not len(matrix) or not len(matrix[0]):
         return []
 
     sums: list[int] = [0 for _ in range(len(matrix[0]))]
