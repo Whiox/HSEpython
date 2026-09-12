@@ -7,7 +7,7 @@ def make(rows: int, cols: int, fill: int = 0) -> Matrix:
 
 def is_rectangular(matrix: Matrix) -> bool:
     if not matrix:
-        return False
+        return True
 
     rows: int = 0
 
@@ -29,7 +29,7 @@ def is_rectangular(matrix: Matrix) -> bool:
 
 
 def set_cell(matrix: Matrix, row: int, col: int, value: int) -> None:
-    matrix[col][row] = value
+    matrix[row][col] = value
     return
 
 

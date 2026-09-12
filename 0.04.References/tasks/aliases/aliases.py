@@ -18,7 +18,11 @@ def describe(left: Any, right: Any) -> str:
 
 
 def shared_positions(left: list[Any], right: list[Any]) -> list[int]:
-    return [index for index in range(len(left)) if left[index] is right[index]]
+    return [
+        index
+        for index, (left_, right_) in enumerate(zip(left, right, strict=True))
+        if left_ is right_
+    ]
 
 
 def distinct_objects(values: list[Any]) -> int:
