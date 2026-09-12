@@ -7,18 +7,12 @@ def make(rows: int, cols: int, fill: int = 0) -> Matrix:
 
 def is_rectangular(matrix: Matrix) -> bool:
     if not matrix:
-        return True
+        return False
 
     rows: int = 0
 
     for row in matrix:
-        curr_rows: int = 0
-
-        for value in row:
-            curr_rows += 1
-
-            if not value:
-                return False
+        curr_rows: int = len(row)
 
         if rows == 0:
             rows = curr_rows
