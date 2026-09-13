@@ -1,3 +1,4 @@
+from copy import deepcopy
 from typing import Any
 
 # Документ: словарь, значения которого — числа, строки, списки и такие же
@@ -9,20 +10,39 @@ MISSING = object()
 
 
 def snapshot(state: State) -> State:
-    raise NotImplementedError("Implement me")
+    return deepcopy(state)
 
 
 def restore(state: State, saved: State) -> None:
-    raise NotImplementedError("Implement me")
+    copy_saved = deepcopy(saved)
+    state.clear()
+    state.update(copy_saved)
 
 
 def object_ids(value: Any) -> set[int]:
-    raise NotImplementedError("Implement me")
+    if not isinstance(value, (list, dict)):
+        return set()
+
+    ids = set()
+    ids.add(id(value))
+    if isinstance(value, (list)):
+        for val in value:
+            ids = ids | object_ids(val)
+
+    if isinstance(value, dict):
+        for val in value.values():
+            ids = ids | object_ids(val)
+
+    return ids
 
 
 def shares_anything(left: Any, right: Any) -> bool:
-    raise NotImplementedError("Implement me")
+    return bool(object_ids(left) & object_ids(right))
 
 
 def changed(before: State, after: State) -> list[str]:
-    raise NotImplementedError("Implement me")
+    return sorted(
+        key
+        for key in before.keys() | after.keys()
+        if before.get(key, MISSING) != after.get(key, MISSING)
+    )
