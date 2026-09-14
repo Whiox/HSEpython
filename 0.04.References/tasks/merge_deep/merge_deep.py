@@ -2,14 +2,16 @@ from typing import Any
 
 
 def merge_deep(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
+    result = base.copy()
+
     for key, value in patch.items():
-        if isinstance(value, dict):
+        if isinstance(result.get(key), dict) and isinstance(value, dict):
             if key in base.keys():
-                base[key] = merge_deep(base[key], patch[key])
+                result[key] = merge_deep(result[key], patch[key])
             else:
-                base[key] = patch
+                result[key] = value
 
         else:
-            base[key] = value
+            result[key] = value
 
-    return base
+    return result
