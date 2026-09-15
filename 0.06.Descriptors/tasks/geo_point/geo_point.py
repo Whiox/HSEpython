@@ -32,5 +32,10 @@ class GeoPoint:
             return False
         return (self.latitude, self.longitude) == (other.latitude, other.longitude)
 
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, GeoPoint):
+            return False
+        return (self.latitude, self.longitude) < (other.latitude, other.longitude)
+
     def __hash__(self) -> int:
-        return int(self.latitude) * int(self.longitude) - int(self.latitude) - int(self.longitude)
+        return hash((self.latitude, self.longitude))
