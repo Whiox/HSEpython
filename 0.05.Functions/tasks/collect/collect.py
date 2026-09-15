@@ -1,2 +1,7 @@
 def collect(value: int, into: list[int] | None = None) -> list[int]:
-    raise NotImplementedError("Implement me")
+    if into:
+        new = into.copy()
+        new.append(value)
+        return new
+    else:
+        return [value]

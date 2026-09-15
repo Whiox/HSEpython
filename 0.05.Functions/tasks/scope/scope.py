@@ -2,20 +2,26 @@ total = 0
 
 
 def add(value: int) -> int:
-    raise NotImplementedError("Implement me")
+    global total
+
+    total += value
+    return total
 
 
 def reset() -> None:
-    raise NotImplementedError("Implement me")
+    global total
+
+    total = 0
 
 
 def extend_in_place(values: list[int], extra: list[int]) -> None:
-    raise NotImplementedError("Implement me")
+    values.extend(extra)
 
 
 def rebind(values: list[int], extra: list[int]) -> list[int]:
-    raise NotImplementedError("Implement me")
+    values = values + extra
+    return values
 
 
 def extend_copy(values: list[int], extra: list[int]) -> list[int]:
-    raise NotImplementedError("Implement me")
+    return values + extra
