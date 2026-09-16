@@ -15,9 +15,7 @@ class Date:
 {("0000" + str(self.year))[-4:]}"""
 
     def __repr__(self) -> str:
-        return f"""
-            Date(day={self.day}, month={self.month}, year={self.year})
-        """
+        return f"Date(day={self.day}, month={self.month}, year={self.year})"
 
     def __eq__(self, value: object) -> bool:
         if not isinstance(value, Date):
