@@ -10,7 +10,7 @@ class Account:
             raise ValueError
 
         self.balance += amount
-        self.history.append(f"+ {amount}")
+        self.history.append(f"+{amount}")
 
     def can_withdraw(self, amount: float) -> bool:
         raise NotImplementedError
@@ -23,7 +23,7 @@ class Account:
             raise ValueError
 
         self.balance -= amount
-        self.history.append(f"- {amount}")
+        self.history.append(f"-{amount}")
 
     def __lt__(self, other: object) -> bool:
         if not isinstance(other, Account):
