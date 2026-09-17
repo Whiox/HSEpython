@@ -34,7 +34,7 @@ class TradeTick(Tick):
         super().__init__(symbol=symbol, price=price, volume=volume)
 
     def __repr__(self) -> str:
-        return f"Tick('{self.symbol}', {self.price}, {self.volume}, '{self.side}')"
+        return f"TradeTick('{self.symbol}', {self.price}, {self.volume}, '{self.side}')"
 
     def __eq__(self, value: object) -> bool:
         if not isinstance(value, TradeTick):
