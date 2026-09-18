@@ -15,53 +15,53 @@ class Money:
 
     def __eq__(self, value: object) -> bool:
         if not isinstance(value, Money):
-            raise TypeError
+            return NotImplemented
         if self.currency != value.currency:
             return False
         return self.amount == value.amount
 
     def __lt__(self, other: object) -> bool:
         if not isinstance(other, Money):
-            raise TypeError
+            return NotImplemented
         if self.currency != other.currency:
-            raise TypeError
+            return NotImplemented
         return self.amount < other.amount
 
     def __add__(self, other: object) -> Money:
         if not isinstance(other, Money):
-            raise TypeError
+            return NotImplemented
         if self.currency != other.currency:
-            raise TypeError
+            return NotImplemented
         return Money(self.amount + other.amount, self.currency)
 
     def __sub__(self, other: object) -> Money:
         if not isinstance(other, Money):
-            raise TypeError
+            return NotImplemented
         if self.currency != other.currency:
-            raise TypeError
+            return NotImplemented
         return Money(self.amount - other.amount, self.currency)
 
     def __iadd__(self, other: object) -> Money:
         if not isinstance(other, Money):
-            raise TypeError
+            return NotImplemented
         if self.currency != other.currency:
-            raise TypeError
+            return NotImplemented
         self.amount += other.amount
         return self
 
     def __mul__(self, other: object) -> Money:
         if not isinstance(other, int):
-            raise TypeError
+            return NotImplemented
         return Money(self.amount * other, self.currency)
 
     def __rmul__(self, other: object) -> Money:
         if not isinstance(other, int):
-            raise TypeError
+            return NotImplemented
         return Money(other * self.amount, self.currency)
 
     def __imul__(self, other: object) -> Money:
         if not isinstance(other, int):
-            raise TypeError
+            return NotImplemented
         self.amount *= other
         return self
 
