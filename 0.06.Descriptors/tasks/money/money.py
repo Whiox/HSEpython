@@ -47,7 +47,7 @@ class Money:
         if self.currency != other.currency:
             raise TypeError
         self.amount += other.amount
-        return Money(self.amount, self.currency)
+        return self
 
     def __mul__(self, other: object) -> Money:
         if not isinstance(other, int):
@@ -58,6 +58,12 @@ class Money:
         if not isinstance(other, int):
             raise TypeError
         return Money(other * self.amount, self.currency)
+
+    def __imul__(self, other: object) -> Money:
+        if not isinstance(other, int):
+            raise TypeError
+        self.amount *= other
+        return self
 
     def __neg__(self) -> Money:
         return Money(-self.amount, self.currency)
