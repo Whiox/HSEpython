@@ -9,7 +9,7 @@ class Money:
     def __str__(self) -> str:
         return (
             f"{'-' if self.amount < 0 else ''}"
-            f"{self.amount // 100}.{('00' + str(self.amount % 100))[-2:]}"
+            f"{abs(self.amount) // 100}.{('00' + str(abs(self.amount) % 100))[-2:]}"
             f" {self.currency}"
         )
 
