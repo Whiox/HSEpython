@@ -13,12 +13,35 @@ class ErrorKind(Enum):
 
 
 def error_kind(error: BaseException) -> ErrorKind:
-    raise NotImplementedError("Implement me")
+    if not isinstance(error, Exception):
+        return ErrorKind.FATAL
+    if isinstance(error, LookupError):
+        return ErrorKind.LOOKUP
+    if isinstance(error, ArithmeticError):
+        return ErrorKind.ARITHMETIC
+    if isinstance(error, OSError):
+        return ErrorKind.OS
+    if isinstance(error, ValueError):
+        return ErrorKind.VALUE
+    if isinstance(error, TypeError):
+        return ErrorKind.TYPE
+    return ErrorKind.OTHER
 
 
 def is_retryable(error: BaseException) -> bool:
-    raise NotImplementedError("Implement me")
+    if isinstance(error, ConnectionError) or isinstance(error, TimeoutError):
+        return True
+    return False
 
 
 def error_summary(errors: list[BaseException]) -> dict[ErrorKind, int]:
-    raise NotImplementedError("Implement me")
+    summary: dict[ErrorKind, int] = {}
+
+    for error in errors:
+        kind = error_kind(error)
+
+        if kind not in summary:
+            summary[kind] = 0
+        summary[kind] += 1
+
+    return summary
