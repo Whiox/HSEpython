@@ -3,7 +3,10 @@ from typing import Any, Callable  # noqa: UP035  — в лекции показ�
 
 class RetryError(Exception):
     def __init__(self, attempts: int, last_error: BaseException) -> None:
-        raise NotImplementedError("Implement me")
+        self.attempts = attempts
+        self.last_error = last_error
+
+        super().__init__(f"попытки исчерпаны: {attempts}")
 
 
 def retry(
@@ -11,4 +14,13 @@ def retry(
     attempts: int = 3,
     retry_on: tuple[type[BaseException], ...] = (Exception,),
 ) -> Any:
-    raise NotImplementedError("Implement me")
+    if attempts <= 1:
+        raise ValueError("число попыток должно быть положительным")
+
+    for attempt in range(attempts):
+        try:
+            return action()
+
+        except retry_on as error:
+            if attempt + 1 == attempts:
+                raise RetryError(attempts=attempt + 1, last_error=error) from error
