@@ -14,7 +14,7 @@ def retry(
     attempts: int = 3,
     retry_on: tuple[type[BaseException], ...] = (Exception,),
 ) -> Any:
-    if attempts <= 1:
+    if attempts < 1:
         raise ValueError("число попыток должно быть положительным")
 
     for attempt in range(attempts):
