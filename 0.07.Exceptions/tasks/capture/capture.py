@@ -1,12 +1,20 @@
+import io
+import sys
 from types import TracebackType
 
 
 class Captured:
     def __init__(self) -> None:
-        raise NotImplementedError("Implement me")
+        self.text = ""
+        self.lines: list[str] = []
 
     def __enter__(self) -> Captured:
-        raise NotImplementedError("Implement me")
+        self.buffer = io.StringIO()
+        self.stdout = sys.stdout
+
+        sys.stdout = self.buffer
+
+        return self
 
     def __exit__(
         self,
@@ -14,4 +22,7 @@ class Captured:
         excinst: BaseException | None,
         exctb: TracebackType | None,
     ) -> None:
-        raise NotImplementedError("Implement me")
+        self.text = self.buffer.getvalue()
+        self.lines = self.text.splitlines()
+
+        sys.stdout = self.stdout
