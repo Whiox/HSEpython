@@ -18,7 +18,7 @@ class Rollback:
     def __enter__(self) -> dict[str, Any]:
         self.committed = False
         self.error = None
-        self.snapshot = self.target.copy()
+        self.snapshot = dict(self.target)
         return self.target
 
     def __exit__(
