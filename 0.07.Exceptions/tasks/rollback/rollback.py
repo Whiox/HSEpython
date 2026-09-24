@@ -41,4 +41,5 @@ class Rollback:
         self.target.clear()
         self.target.update(snapshot)
 
-        return isinstance(excinst, self.suppress)
+        return issubclass(exctype, self.suppress)
+
