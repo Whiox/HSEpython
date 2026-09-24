@@ -13,12 +13,13 @@ class Rollback:
 
         self.committed: bool = False
         self.error: BaseException | None = None
+        self.snapshots: list[dict[str, Any]] = []
 
     def __enter__(self) -> dict[str, Any]:
         self.committed = False
         self.error = None
 
-        self._target = self.target.copy()
+        self.snapshots.append(self.target.copy())
         return self.target
 
     def __exit__(
@@ -27,12 +28,17 @@ class Rollback:
         excinst: BaseException | None,
         exctb: TracebackType | None,
     ) -> bool:
+        snapshot = self.snapshots.pop()
+
         if exctype is None:
             self.committed = True
+            self.error = None
             return False
 
+        self.committed = False
         self.error = excinst
+
         self.target.clear()
-        self.target.update(self._target)
+        self.target.update(snapshot)
 
         return isinstance(excinst, self.suppress)
