@@ -42,4 +42,3 @@ class Rollback:
         self.target.update(snapshot)
 
         return issubclass(exctype, self.suppress)
-
