@@ -15,8 +15,8 @@ class Rollback:
         self.error: BaseException | None = None
 
     def __enter__(self) -> dict[str, Any]:
-        self.committed: bool = False
-        self.error: BaseException | None = None
+        self.committed = False
+        self.error = None
 
         self._target = self.target.copy()
         return self.target
