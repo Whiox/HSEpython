@@ -1,13 +1,16 @@
 def error_chain(error: BaseException) -> list[BaseException]:
-    chain: list[BaseException] = [error]
+    chain: list[BaseException] = []
+    visited: set[int] = set()
+    current = error
 
-    while error.__cause__ or error.__context__:
-        if error.__cause__:
-            chain.append(error.__cause__)
-            error = error.__cause__
-        elif not error.__suppress_context__ and error.__context__:
-            chain.append(error.__context__)
-            error = error.__context__
+    while id(current) not in visited:
+        visited.add(id(current))
+        chain.append(current)
+
+        if current.__cause__ is not None:
+            current = current.__cause__
+        elif not current.__suppress_context__ and current.__context__ is not None:
+            current = current.__context__
         else:
             break
 
