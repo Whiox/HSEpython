@@ -4,26 +4,30 @@ from typing import Any
 
 class Vocabulary(MutableMapping[str, str]):
     def __init__(self, words: Any = ()) -> None:
-        raise NotImplementedError("Implement me")
+        self.words: dict[str, str] = {}
+        self.update(words)
 
     @staticmethod
     def normalize(word: str) -> str:
-        raise NotImplementedError("Implement me")
+        return word.strip().lower()
 
     def __getitem__(self, word: str) -> str:
-        raise NotImplementedError("Implement me")
+        return self.words[self.normalize(word)]
 
     def __setitem__(self, word: str, translation: str) -> None:
-        raise NotImplementedError("Implement me")
+        if not self.normalize(word):
+            raise ValueError
+
+        self.words[self.normalize(word)] = self.normalize(translation)
 
     def __delitem__(self, word: str) -> None:
-        raise NotImplementedError("Implement me")
+        self.words.__delitem__(self.normalize(word))
 
     def __iter__(self) -> Iterator[str]:
-        raise NotImplementedError("Implement me")
+        return iter(self.words)
 
     def __len__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return len(self.words)
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        return f"Vocabulary({self.words!r})"
