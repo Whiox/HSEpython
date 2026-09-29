@@ -17,16 +17,26 @@ CHECKED: tuple[Any, ...] = (
 
 
 def looks_like(value: Any, *names: str) -> bool:
-    raise NotImplementedError("Implement me")
+    return all(hasattr(value, name) for name in names)
 
 
 def is_hashable(value: Any) -> bool:
-    raise NotImplementedError("Implement me")
+    try:
+        hash(value)
+        return True
+    except TypeError:
+        return False
 
 
 def abc_names(value: Any) -> set[str]:
-    raise NotImplementedError("Implement me")
+    return set(name.__name__ for name in CHECKED if isinstance(value, name))
 
 
 def hash_promise_broken(value: Any) -> bool:
-    raise NotImplementedError("Implement me")
+    if not isinstance(value, abc.Hashable):
+        return False
+    try:
+        hash(value)
+        return False
+    except TypeError:
+        return True
