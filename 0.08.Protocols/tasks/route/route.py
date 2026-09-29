@@ -4,22 +4,27 @@ from typing import Any
 
 class Route(MutableSequence[str]):
     def __init__(self, stops: Iterable[str] = ()) -> None:
-        raise NotImplementedError("Implement me")
+        self.stops: list[str] = []
+        self.extend(stops)
 
     def __len__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return len(self.stops)
 
     def __getitem__(self, index: Any) -> Any:
-        raise NotImplementedError("Implement me")
+        return self.stops[index]
 
     def __setitem__(self, index: Any, value: Any) -> None:
-        raise NotImplementedError("Implement me")
+        if not value.strip():
+            raise ValueError
+        self.stops[index] = value.strip()
 
     def __delitem__(self, index: Any) -> None:
-        raise NotImplementedError("Implement me")
+        self.stops.pop(index)
 
     def insert(self, index: int, value: str) -> None:
-        raise NotImplementedError("Implement me")
+        if not value.strip():
+            raise ValueError
+        self.stops.insert(index, value.strip())
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        return f"Route({self.stops!r})"
