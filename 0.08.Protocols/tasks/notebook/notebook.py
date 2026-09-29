@@ -24,19 +24,28 @@ class Notebook(abc.ABC):
     # А эти пять — писать вам, и только через четыре метода выше.
 
     def get(self, title: str, default: str | None = None) -> str | None:
-        raise NotImplementedError("Implement me")
+        try:
+            return self.read(title)
+        except KeyError:
+            return default
 
     def write_many(self, notes: dict[str, str]) -> None:
-        raise NotImplementedError("Implement me")
+        for title, text in notes.items():
+            self.write(title, text)
 
     def copy_to(self, other: Notebook) -> int:
-        raise NotImplementedError("Implement me")
+        titles = self.titles()
+
+        for title in titles:
+            other.write(title, self.read(title))
+
+        return len(titles)
 
     def __len__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return len(self.titles())
 
     def __contains__(self, title: str) -> bool:
-        raise NotImplementedError("Implement me")
+        return title in self.titles()
 
 
 class PlainNotebook(Notebook):
@@ -65,16 +74,21 @@ class PlainNotebook(Notebook):
 
 class Section(Notebook):
     def __init__(self, inner: Notebook, prefix: str) -> None:
-        raise NotImplementedError("Implement me")
+        self.inner = inner
+        self.prefix = prefix
 
     def read(self, title: str) -> str:
-        raise NotImplementedError("Implement me")
+        return self.inner.read(self.prefix + title)
 
     def write(self, title: str, text: str) -> None:
-        raise NotImplementedError("Implement me")
+        self.inner.write(self.prefix + title, text)
 
     def erase(self, title: str) -> None:
-        raise NotImplementedError("Implement me")
+        self.inner.erase(self.prefix + title)
 
     def titles(self) -> list[str]:
-        raise NotImplementedError("Implement me")
+        return [
+            title[len(self.prefix) :]
+            for title in self.inner.titles()
+            if title.startswith(self.prefix)
+        ]
