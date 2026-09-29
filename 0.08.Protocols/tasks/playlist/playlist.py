@@ -3,17 +3,26 @@ from typing import Any
 
 class Playlist:
     def __init__(self, tracks: list[str]) -> None:
-        raise NotImplementedError("Implement me")
+        self.tracks: list[str] = tracks.copy()
 
     def __len__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return len(self.tracks)
 
     def __getitem__(self, index: Any) -> Any:
-        raise NotImplementedError("Implement me")
+        if isinstance(index, slice):
+            return Playlist(self.tracks[index])
+        if isinstance(index, int):
+            return self.tracks[index]
+        raise ValueError
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        return f"Playlist({self.tracks!r})"
 
     @staticmethod
     def can_iterate(value: Any) -> bool:
-        raise NotImplementedError("Implement me")
+        try:
+            iter(value)
+            return True
+
+        except TypeError:
+            return False
