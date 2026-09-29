@@ -14,7 +14,7 @@ class Longer:
 
 class NoWords:
     def __init__(self, words: list[str]) -> None:
-        self.words: list[str] = words
+        self.words: list[str] = words.copy()
 
     def __call__(self, text: str) -> bool:
         return all(word.lower() not in text.lower() for word in self.words)
