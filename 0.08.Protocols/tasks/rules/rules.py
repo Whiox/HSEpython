@@ -3,33 +3,52 @@ from typing import Any
 
 class Longer:
     def __init__(self, limit: int) -> None:
-        raise NotImplementedError("Implement me")
+        self.limit: int = limit
 
     def __call__(self, text: str) -> bool:
-        raise NotImplementedError("Implement me")
+        return len(text) > self.limit
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        return f"Longer({self.limit})"
 
 
 class NoWords:
     def __init__(self, words: list[str]) -> None:
-        raise NotImplementedError("Implement me")
+        self.words: list[str] = words
 
     def __call__(self, text: str) -> bool:
-        raise NotImplementedError("Implement me")
+        return all(word.lower() not in text.lower() for word in self.words)
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        return f"NoWords({self.words!r})"
 
 
 def is_rule(value: Any) -> bool:
-    raise NotImplementedError("Implement me")
+    return callable(value)
 
 
 def broken_rules(text: str, rules: list[Any]) -> list[int]:
-    raise NotImplementedError("Implement me")
+    numbers = []
+
+    for index, rule in enumerate(rules):
+        if is_rule(rule) and not rule(text):
+            numbers.append(index)
+
+    return numbers
 
 
 def accepted(texts: list[str], rules: list[Any]) -> list[str]:
-    raise NotImplementedError("Implement me")
+    good_texts: list[str] = []
+
+    for text in texts:
+        is_good_text = True
+
+        for rule in rules:
+            if is_rule(rule) and not rule(text):
+                is_good_text = False
+                break
+
+        if is_good_text:
+            good_texts.append(text)
+
+    return good_texts
