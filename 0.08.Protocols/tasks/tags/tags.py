@@ -30,7 +30,7 @@ class Tags(Set[str]):
         return self.normalize(name) in self.names
 
     def __iter__(self) -> Iterator[str]:
-        return iter(self.names)
+        return iter(sorted(self.names))
 
     def __len__(self) -> int:
         return len(self.names)
