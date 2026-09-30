@@ -3,33 +3,41 @@ from collections.abc import Iterable, Iterator, Set
 
 class Tags(Set[str]):
     def __init__(self, *names: str) -> None:
-        raise NotImplementedError("Implement me")
+        n_names = frozenset(map(self.normalize, names))
+
+        if "" in n_names:
+            raise ValueError
+
+        self.names: frozenset[str] = n_names
 
     @staticmethod
     def normalize(name: str) -> str:
-        raise NotImplementedError("Implement me")
+        return name.strip().lower()
 
     @classmethod
     def of(cls, names: Iterable[str]) -> Tags:
-        raise NotImplementedError("Implement me")
+        return Tags(*names)
 
     # В stdlib метод объявлен свободнее, чем нужно нам: он обещает вернуть
     # любое множество, а мы сужаем результат до Tags — отсюда type: ignore.
     @classmethod
     def _from_iterable(cls, iterable: Iterable[str]) -> Tags:  # type: ignore[override]
-        raise NotImplementedError("Implement me")
+        return Tags(*iterable)
 
     def __contains__(self, name: object) -> bool:
-        raise NotImplementedError("Implement me")
+        if not isinstance(name, str):
+            return False
+        return self.normalize(name) in self.names
 
     def __iter__(self) -> Iterator[str]:
-        raise NotImplementedError("Implement me")
+        return iter(self.names)
 
     def __len__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return len(self.names)
 
     def __hash__(self) -> int:
-        raise NotImplementedError("Implement me")
+        return hash(self.names)
 
     def __repr__(self) -> str:
-        raise NotImplementedError("Implement me")
+        tags = list(sorted(self.names))
+        return f"Tags({tags.__repr__().strip('[]')})"
