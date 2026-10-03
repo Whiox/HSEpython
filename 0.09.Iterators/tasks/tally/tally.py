@@ -2,7 +2,7 @@ from collections import defaultdict
 from collections.abc import Generator, Iterable
 
 
-def tally() -> Generator[dict[str, int], str | None, None]:
+def tally() -> Generator[dict[str, int], str | None]:
     votes: defaultdict[str, int] = defaultdict(int)
     while True:
         message = yield dict(votes)
@@ -27,7 +27,7 @@ def feed(votes: Iterable[str]) -> dict[str, int]:
         counter.close()
 
 
-def leaders(votes: Iterable[str]) -> Generator[str | None, None, None]:
+def leaders(votes: Iterable[str]) -> Generator[str | None]:
     results: defaultdict[str, int] = defaultdict(int)
 
     for name in votes:
