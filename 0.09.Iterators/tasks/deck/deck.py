@@ -5,7 +5,7 @@ class Dealer:
     """Итератор: выдаёт карты по одной и помнит, сколько уже выдал."""
 
     def __init__(self, cards: list[str]) -> None:
-        self.cards: list[str] = cards
+        self.cards: list[str] = cards.copy()
         self.dealt: int = 0
 
     def __iter__(self) -> Dealer:
