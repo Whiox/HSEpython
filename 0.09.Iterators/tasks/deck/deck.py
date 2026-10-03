@@ -25,7 +25,7 @@ class Deck:
     """Итерируемый объект: на каждый перебор выдаёт нового раздающего."""
 
     def __init__(self, cards: list[str]) -> None:
-        self.cards: list[str] = cards
+        self.cards: list[str] = cards.copy()
 
     def __iter__(self) -> Dealer:
         return Dealer(self.cards)
