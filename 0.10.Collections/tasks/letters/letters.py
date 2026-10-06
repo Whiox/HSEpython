@@ -7,17 +7,16 @@ def letter_counts(text: str) -> Counter[str]:
 
 
 def top(text: str, count: int) -> list[tuple[str, int]]:
-    counter: Counter[str] = Counter(text)
-    return counter.most_common(count)
+    return letter_counts(text).most_common(count)
 
 
 def is_anagram(left: str, right: str) -> bool:
-    return Counter(left.lower()) == Counter(right.lower())
+    return letter_counts(left) == letter_counts(right)
 
 
 def can_build(word: str, letters: str) -> bool:
-    return Counter(word.lower()) <= Counter(letters.lower())
+    return letter_counts(word) <= letter_counts(letters)
 
 
 def missing(word: str, letters: str) -> Counter[str]:
-    return Counter(word.lower()) - Counter(letters.lower())
+    return letter_counts(word) - letter_counts(letters)
