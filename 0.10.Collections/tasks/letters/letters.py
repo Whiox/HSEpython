@@ -1,16 +1,9 @@
-import string
 from collections import Counter
 
 
 def letter_counts(text: str) -> Counter[str]:
     counter: Counter[str] = Counter("".join(text).lower())
-    return Counter(
-        {
-            key: counter[key]
-            for key in counter.keys()
-            if key.isalpha()
-        }
-    )
+    return Counter({key: counter[key] for key in counter.keys() if key.isalpha()})
 
 
 def top(text: str, count: int) -> list[tuple[str, int]]:
