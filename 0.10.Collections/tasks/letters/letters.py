@@ -8,7 +8,7 @@ def letter_counts(text: str) -> Counter[str]:
         {
             key: counter[key]
             for key in counter.keys()
-            if key in string.ascii_lowercase + "абвгдеёжзийклмнопрст"
+            if key.isalpha()
         }
     )
 
