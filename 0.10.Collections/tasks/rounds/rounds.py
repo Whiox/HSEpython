@@ -1,5 +1,5 @@
 from collections.abc import Iterable, Sequence
-from itertools import count, cycle, islice
+from itertools import chain, count, cycle, islice, repeat
 
 
 def duty(people: Sequence[str], weeks: int) -> list[str]:
@@ -13,7 +13,7 @@ def numbered(items: Iterable[str], start: int = 1, step: int = 1) -> list[tuple[
 
 
 def padded(items: Iterable[str], size: int, filler: str) -> list[str]:
-    return list(islice(items, 0, size)) + [filler] * (max(0, size - len(list(items))))
+    return list(islice(chain(items, repeat(filler)), size))
 
 
 def page(items: Iterable[str], number: int, size: int) -> list[str]:
