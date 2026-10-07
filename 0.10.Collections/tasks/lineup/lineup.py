@@ -25,6 +25,6 @@ def last(events: Iterable[str], size: int) -> deque[str]:
 
 
 def is_palindrome(text: str) -> bool:
-    d: deque[str] = deque(text.lower().replace(" ", ""))
+    d: deque[str] = deque(char for char in text.lower() if char.isalpha())
     d.reverse()
     return d == deque(char for char in text.lower() if char.isalpha())
