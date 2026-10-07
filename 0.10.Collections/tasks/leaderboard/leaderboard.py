@@ -44,4 +44,4 @@ class Leaderboard:
         return len(self.data)
 
     def __repr__(self) -> str:
-        return f"Leaderboard({self.size} {self.best()!r})"
+        return f"Leaderboard({self.size}, {self.best()!r})"
