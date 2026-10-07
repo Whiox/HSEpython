@@ -3,16 +3,28 @@ from collections.abc import Iterable
 
 
 def shift(people: Iterable[str], step: int) -> list[str]:
-    raise NotImplementedError("Implement me")
+    que: deque[str] = deque(people)
+    que.rotate(step)
+    return [el for el in que]
 
 
 def serve(people: Iterable[str], step: int) -> list[str]:
-    raise NotImplementedError("Implement me")
+    if step < 1:
+        raise ValueError
+    result: list[str] = []
+    que: deque[str] = deque(people)
+    while que:
+        que.rotate(-(step - 1))
+        result.append(que.popleft())
+    return result
 
 
 def last(events: Iterable[str], size: int) -> deque[str]:
-    raise NotImplementedError("Implement me")
+    d: deque[str] = deque(events, maxlen=size)
+    return d
 
 
 def is_palindrome(text: str) -> bool:
-    raise NotImplementedError("Implement me")
+    d: deque[str] = deque(text.lower().replace(" ", ""))
+    d.reverse()
+    return d == deque(char for char in text.lower() if char.isalpha())
