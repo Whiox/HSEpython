@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 
 def make_counter(start: int = 0) -> Callable[[], int]:
-    def counter():
+    def counter() -> int:
         nonlocal start
         start += 1
         return start
