@@ -34,4 +34,4 @@ def shared_counter(count: int) -> list[Callable[[], int]]:
     if count < 0:
         raise ValueError
     counter = make_counter(0)
-    return [counter for _ in range(count)]
+    return [lambda: counter() for _ in range(count)]
