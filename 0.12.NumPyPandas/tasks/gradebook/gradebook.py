@@ -38,9 +38,9 @@ def best_student(table: Table) -> int:
 
 def hardest_task(table: Table) -> int:
     check(table)
-    return int(np.argmax(task_means(table))) + 1
+    return int(np.argmin(task_means(table)))
 
 
 def passed(table: Table, threshold: float) -> npt.NDArray[np.bool_]:
     check(table)
-    return np.all(table > threshold, axis=1)
+    return np.all(table >= threshold, axis=1)
