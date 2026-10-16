@@ -13,6 +13,8 @@ BLOCK = 3
 def check(grid: Grid) -> None:
     if grid.shape != (9, 9) or not np.all((0 <= grid) & (grid <= 9)):
         raise ValueError
+    if not np.issubdtype(grid.dtype, np.integer):
+        raise ValueError
 
 
 def rows(grid: Grid) -> Grid:
