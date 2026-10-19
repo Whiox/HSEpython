@@ -43,8 +43,8 @@ def lookup(table: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
 
 def band(table: pd.DataFrame) -> pd.Series:
     result = pd.Series("плотно", index=table.index)
-    result.loc[table[DENSITY] <= 200] = "средне"
-    result.loc[table[DENSITY] <= 50] = "просторно"
+    result.loc[table[DENSITY] < 200] = "средне"
+    result.loc[table[DENSITY] < 50] = "просторно"
     return result
 
 
