@@ -33,7 +33,8 @@ def youngest(table: pd.DataFrame, count: int) -> pd.DataFrame:
 
 def ageing(table: pd.DataFrame, share: float, population: float) -> list[str]:
     mask = (table[OLD] > share) & (table[PEOPLE] > population)
-    return table.loc[mask].sort_values(OLD, ascending=False)[COUNTRY].tolist()
+    table_ = table.loc[mask].sort_values(OLD, ascending=False, kind="stable")
+    return table_[COUNTRY].tolist()
 
 
 def lookup(table: pd.DataFrame, countries: list[str]) -> pd.DataFrame:
