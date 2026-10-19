@@ -27,7 +27,8 @@ def add_female_share(table: pd.DataFrame) -> pd.DataFrame:
 def youngest(table: pd.DataFrame, count: int) -> pd.DataFrame:
     if count < 0:
         raise ValueError
-    return table[[COUNTRY, YOUNG]].sort_values(YOUNG, ascending=False).head(count)
+    table_ = table[[COUNTRY, YOUNG]].sort_values(YOUNG, ascending=False, kind="stable")
+    return table_.head(count).reset_index(drop=True)
 
 
 def ageing(table: pd.DataFrame, share: float, population: float) -> list[str]:
